@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Connexion – Kiko l'explorateur{% endblock %}
+
+{% block content %}
+<div class="tabs" role="tablist" aria-label="Connexion ou nouveau compte">
+  <button type="button" role="tab" id="tab-login" class="tab"
+          aria-selected="true" aria-controls="panel-login" tabindex="0">Je me connecte</button>
+  <button type="button" role="tab" id="tab-register" class="tab"
+          aria-selected="false" aria-controls="panel-register" tabindex="-1">Je crée mon compte</button>
+</div>
+
+<section id="panel-login" class="panel" role="tabpanel" aria-labelledby="tab-login">
+  <form id="login-form" novalidate>
+    <div class="field">
+      <label for="login-nickname">Ton pseudo</label>
+      <input id="login-nickname" name="nickname" type="text" maxlength="20" required
+             autocomplete="off" autocapitalize="words" spellcheck="false">
+    </div>
+    <div class="field">
+      <label for="login-pin">Ton code secret (4 chiffres)</label>
+      <!-- autocomplete="off" : ordinateurs partagés en classe, le code ne doit pas y rester. -->
+      <input id="login-pin" name="pin" class="pin" type="password" inputmode="numeric"
+             maxlength="4" pattern="[0-9]{4}" required autocomplete="off">
+    </div>
+    <p id="login-error" class="error" role="alert" aria-live="assertive"></p>
+    <button id="login-submit" type="submit">C'est parti !</button>
+  </form>
+</section>
+
+<section id="panel-register" class="panel" role="tabpanel" aria-labelledby="tab-register" hidden>
+  <form id="register-form" novalidate>
+    <p id="register-help" class="notice">N'écris pas ton nom de famille. Retiens bien ton code !</p>
+
+    <div class="field">
+      <label for="register-nickname">Choisis ton pseudo</label>
+      <input id="register-nickname" name="nickname" type="text" maxlength="20" required
+             autocomplete="off" autocapitalize="words" spellcheck="false"
+             aria-describedby="register-help">
+    </div>
+    <div class="field">
+      <label for="register-pin">Invente ton code secret (4 chiffres)</label>
+      <input id="register-pin" name="pin" class="pin" type="password" inputmode="numeric"
+             maxlength="4" pattern="[0-9]{4}" required autocomplete="off"
+             aria-describedby="register-help">
+    </div>
+    <div class="field">
+      <label for="register-pin2">Écris ton code une 2<sup>e</sup> fois</label>
+      <input id="register-pin2" name="pin2" class="pin" type="password" inputmode="numeric"
+             maxlength="4" pattern="[0-9]{4}" required autocomplete="off">
+    </div>
+
+    <fieldset>
+      <legend>Ton avatar</legend>
+      <div class="choices avatars">
+        <label class="choice"><input type="radio" name="avatar" value="robot"><span><span class="emoji" aria-hidden="true">🤖</span>Robot</span></label>
+        <label class="choice"><input type="radio" name="avatar" value="fox"><span><span class="emoji" aria-hidden="true">🦊</span>Renard</span></label>
+        <label class="choice"><input type="radio" name="avatar" value="cat"><span><span class="emoji" aria-hidden="true">🐱</span>Chat</span></label>
+        <label class="choice"><input type="radio" name="avatar" value="owl"><span><span class="emoji" aria-hidden="true">🦉</span>Hibou</span></label>
+        <label class="choice"><input type="radio" name="avatar" value="panda"><span><span class="emoji" aria-hidden="true">🐼</span>Panda</span></label>
+        <label class="choice"><input type="radio" name="avatar" value="dino"><span><span class="emoji" aria-hidden="true">🦖</span>Dino</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Ta classe</legend>
+      <div class="choices grades">
+        <label class="choice"><input type="radio" name="grade" value="cp-ce1"><span><strong>CP-CE1</strong>6-7 ans</span></label>
+        <label class="choice"><input type="radio" name="grade" value="ce2-cm1"><span><strong>CE2-CM1</strong>8-9 ans</span></label>
+        <label class="choice"><input type="radio" name="grade" value="cm2"><span><strong>CM2</strong>10-11 ans</span></label>
+      </div>
+    </fieldset>
+
+    <p id="register-error" class="error" role="alert" aria-live="assertive"></p>
+    <button id="register-submit" type="submit">Créer mon compte</button>
+  </form>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/login.js') }}"></script>
+{% endblock %}

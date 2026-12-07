@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Kiko l'explorateur{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header">
+    <h1 class="brand"><span aria-hidden="true">🤖</span> Kiko l'explorateur</h1>
+    {% block header %}{% endblock %}
+  </header>
+
+  <main id="contenu" tabindex="-1">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% block dialogs %}{% endblock %}
+
+  <script src="{{ url_for('static', filename='js/api.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+{% block title %}Mon tableau de bord – Kiko l'explorateur{% endblock %}
+{% block body_class %}wide{% endblock %}
+
+{#
+  Page écrite à la main : le serveur n'y met rien de dynamique. Pseudo, avatar et niveau
+  viennent de GET /api/auth/me (static/js/dashboard.js).
+
+  Les cartes mènent à /jeu/maths?game=… ou ?lesson=… (templates/game.html).
+#}
+
+{% block header %}
+<div class="account">
+  <p class="player">
+    <span id="player-avatar" class="emoji" aria-hidden="true"></span>
+    <span id="player-nickname"></span>
+  </p>
+  <button id="logout-btn" type="button" class="secondary">Déconnexion</button>
+  <button id="erase-btn" type="button" class="secondary danger">Effacer mon compte</button>
+</div>
+{% endblock %}
+
+{% block content %}
+<p id="loading" class="loading" role="status">Kiko se réveille…</p>
+<p id="page-error" class="error" role="alert" aria-live="assertive"></p>
+
+<div id="dashboard" hidden>
+  <!-- Accueil de Kiko : message écrit dans dashboard.js, aucun appel à l'IA au chargement. -->
+  <section class="kiko" aria-labelledby="kiko-title">
+    <h2 id="kiko-title">Parler à Kiko</h2>
+    <div id="kiko" class="bubble" aria-live="polite"></div>
+    <button id="mic-btn" class="mic" type="button" data-state="ready" aria-label="Appuie pour parler">
+      <span aria-hidden="true">🎤</span>
+    </button>
+    <p id="mic-status" class="mic-status" aria-live="polite">Appuie pour parler</p>
+    <form id="talk-form" class="talk-form" hidden>
+      <label for="talk-input">Écris à Kiko</label>
+      <input id="talk-input" type="text" maxlength="200" autocomplete="off" required>
+      <button type="submit">Envoyer</button>
+    </form>
+  </section>
+
+  <section aria-labelledby="games-title">
+    <h2 id="games-title">Mes jeux</h2>
+    <ul class="cards">
+      <li class="card">
+        <h3><span aria-hidden="true">⚡</span> Calcul éclair</h3>
+        <p>10 calculs à trouver le plus vite possible.</p>
+        <a class="card-link" href="/jeu/maths?game=eclair" aria-label="Jouer : Calcul éclair">Jouer</a>
+      </li>
+      <li class="card">
+        <h3><span aria-hidden="true">🛒</span> Le marchand</h3>
+        <p>5 problèmes avec des prix, des pièces et des billets.</p>
+        <a class="card-link" href="/jeu/maths?game=marchand" aria-label="Jouer : Le marchand">Jouer</a>
+      </li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="lessons-title">
+    <h2 id="lessons-title">Mes leçons <span id="lessons-grade" class="grade-tag"></span></h2>
+    <ul id="lessons" class="cards">
+
+      <!-- ===== CP-CE1 ===== -->
+      <li class="card lesson" data-grade="cp-ce1" data-lesson="addition-20">
+        <h3>Additions jusqu'à 20</h3>
+        <p>Additionner, c'est mettre ensemble. Pars du plus grand nombre, puis avance en comptant. Pour aller plus vite, essaie d'abord d'arriver à 10.</p>
+        <p class="example"><strong>Exemple :</strong> 8 + 5. D'abord 8 + 2 = 10, puis 10 + 3 = 13.</p>
+        <a class="card-link" href="/jeu/maths?lesson=addition-20" aria-label="S'entraîner : Additions jusqu'à 20">S'entraîner</a>
+      </li>
+      <li class="card lesson" data-grade="cp-ce1" data-lesson="soustraction-20">
+        <h3>Soustractions jusqu'à 20</h3>
+        <p>Soustraire, c'est enlever. Pars du grand nombre et recule en comptant. Tu peux t'arrêter à 10 en chemin : c'est plus facile.</p>
+        <p class="example"><strong>Exemple :</strong> 14 − 6. D'abord 14 − 4 = 10, puis 10 − 2 = 8.</p>
+        <a class="card-link" href="/jeu/maths?lesson=soustraction-20" aria-label="S'entraîner : Soustractions jusqu'à 20">S'entraîner</a>
+      </li>
+      <li class="card lesson" data-grade="cp-ce1" data-lesson="addition-soustraction-100">
+        <h3>Additions et soustractions jusqu'à 100</h3>
+        <p>Dans un grand nombre, il y a des dizaines et des unités. Dans 34, il y a 3 dizaines et 4 unités. Calcule d'abord les dizaines, puis les unités.</p>
+        <p class="example"><strong>Exemple :</strong> 34 + 25. Les dizaines : 30 + 20 = 50. Les unités : 4 + 5 = 9. Cela fait 59.</p>
+        <a class="card-link" href="/jeu/maths?lesson=addition-soustraction-100" aria-label="S'entraîner : Additions et soustractions jusqu'à 100">S'entraîner</a>
+      </li>
+      <li class="card lesson" data-grade="cp-ce1" data-lesson="monnaie-euros">
+        <h3>Compter avec des euros</h3>
+        <p>Sur chaque pièce et chaque billet, un nombre dit combien il vaut. Pour savoir combien tu as, additionne tous ces nombres. Commence par les plus grands.</p>
+        <p class="example"><strong>Exemple :</strong> un billet de 5 €, une pièce de 2 € et une pièce de 1 €. 5 + 2 + 1 = 8 €.</p>
+        <a class="card-link" href="/jeu/maths?lesson=monnaie-euros" aria-label="S'entraîner : Compter avec des euros">S'entraîner</a>
+      </li>
+
+      <!-- ===== CE2-CM1 ===== -->
+      <li class="card lesson" data-grade="ce2-cm1" data-lesson="tables">
+        <h3>Les tables de multiplication</h3>
+        <p>Multiplier, c'est additionner plusieurs fois le même nombre. 4 × 3, c'est 3 + 3 + 3 + 3. On peut changer l'ordre : 4 × 3 et 3 × 4 donnent le même résultat.</p>
+        <p class="example"><strong>Exemple :</strong> 6 × 5, c'est 6 fois le nombre 5 : 5 + 5 + 5 + 5 + 5 + 5 = 30.</p>
+        <a class="card-link" href="/jeu/maths?lesson=tables" aria-label="S'entraîner : Les tables de multiplication">S'entraîner</a>
+      </li>
+      <li class="card lesson" data-grade="ce2-cm1" data-lesson="addition-retenue">
+        <h3>Additions avec retenue</h3>
+        <p>Écris les nombres l'un sous l'autre et commence par les unités. Si le résultat dépasse 9, écris seulement les unités et garde la dizaine : c'est la retenue. Ajoute-la ensuite aux dizaines.</p>
+        <p class="example"><strong>Exemple :</strong> 47 + 38. Les unités : 7 + 8 = 15, j'écris 5 et je retiens 1. Les dizaines : 4 + 3 + 1 = 8. Cela fait 85.</p>
+        <a class="card-link" href="/jeu/maths?lesson=addition-retenue" aria-label="S'entraîner : Additions avec retenue">S'entraîner</a>
+      </li>
+      <li class="card lesson" data-grade="ce2-cm1" data-lesson="monnaie-rendre">
+        <h3>Rendre la monnaie</h3>
+        <p>Quand on donne plus d'argent que le prix, le marchand rend la différence. Pour la trouver, pars du prix et compte jusqu'à l'argent donné.</p>
+        <p class="example"><strong>Exemple :</strong> le jouet coûte 7 € et tu donnes 10 €. De 7 à 10, il y a 3. Le marchand te rend 3 €.</p>
+        <a class="card-link" href="/jeu/maths?lesson=monnaie-rendre" aria-label="S'entraîner : Rendre la monnaie">S'entraîner</a>
+      </li>
+
+      <!-- ===== CM2 ===== -->
+      <li class="card lesson" data-grade="cm2" data-lesson="multiplication-2-chiffres">
+        <h3>Multiplications à 2 chiffres</h3>
+        <p>Pour multiplier par un nombre à 2 chiffres, coupe-le en dizaines et en unités. Multiplie par chaque morceau, puis additionne les deux résultats.</p>
+        <p class="example"><strong>Exemple :</strong> 23 × 12. D'abord 23 × 10 = 230, puis 23 × 2 = 46. Enfin 230 + 46 = 276.</p>
+        <a class="card-link" href="/jeu/maths?lesson=multiplication-2-chiffres" aria-label="S'entraîner : Multiplications à 2 chiffres">S'entraîner</a>
+      </li>
+      <li class="card lesson" data-grade="cm2" data-lesson="division">
+        <h3>Divisions</h3>
+        <p>Diviser, c'est partager en parts égales. Demande-toi : combien de fois ce nombre entre-t-il dans l'autre ? Tes tables de multiplication te donnent la réponse.</p>
+        <p class="example"><strong>Exemple :</strong> 56 ÷ 8. Dans la table de 8, 8 × 7 = 56. Donc 56 ÷ 8 = 7.</p>
+        <a class="card-link" href="/jeu/maths?lesson=division" aria-label="S'entraîner : Divisions">S'entraîner</a>
+      </li>
+      <li class="card lesson" data-grade="cm2" data-lesson="fractions">
+        <h3>La moitié, le quart…</h3>
+        <p>La moitié, c'est une part quand on partage en 2 : on divise par 2. Le tiers, c'est une part sur 3 : on divise par 3. Le quart, c'est une part sur 4 : on divise par 4.</p>
+        <p class="example"><strong>Exemple :</strong> la moitié de 60, c'est 60 ÷ 2 = 30. Le quart de 60, c'est 60 ÷ 4 = 15.</p>
+        <a class="card-link" href="/jeu/maths?lesson=fractions" aria-label="S'entraîner : La moitié, le quart…">S'entraîner</a>
+      </li>
+      <li class="card lesson" data-grade="cm2" data-lesson="monnaie-centimes">
+        <h3>Monnaie avec centimes</h3>
+        <p>Dans 1 euro, il y a 100 centimes. Les centimes s'écrivent après la virgule : 2,50 € veut dire 2 euros et 50 centimes. Dès que tu as 100 centimes, cela fait 1 euro de plus.</p>
+        <p class="example"><strong>Exemple :</strong> 1,80 € + 0,50 €. Les centimes : 80 + 50 = 130, donc 1 euro et 30 centimes. Cela fait 2,30 €.</p>
+        <a class="card-link" href="/jeu/maths?lesson=monnaie-centimes" aria-label="S'entraîner : Monnaie avec centimes">S'entraîner</a>
+      </li>
+    </ul>
+  </section>
+</div>
+{% endblock %}
+
+{% block dialogs %}
+<dialog id="erase-dialog" aria-labelledby="erase-title" aria-describedby="erase-text">
+  <form id="erase-form" novalidate>
+    <h2 id="erase-title">Effacer mon compte ?</h2>
+    <p id="erase-text">Ton compte et tout ce que tu as gagné seront effacés pour toujours. Pour dire oui, écris ton code secret.</p>
+    <div class="field">
+      <label for="erase-pin">Ton code secret (4 chiffres)</label>
+      <input id="erase-pin" name="pin" class="pin" type="password" inputmode="numeric"
+             maxlength="4" pattern="[0-9]{4}" required autocomplete="off">
+    </div>
+    <p id="erase-error" class="error" role="alert" aria-live="assertive"></p>
+    <div class="dialog-actions">
+      <button id="erase-cancel" type="button" class="secondary">Non, je garde</button>
+      <button id="erase-confirm" type="submit" class="danger">Oui, effacer</button>
+    </div>
+  </form>
+</dialog>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/voice.js') }}"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

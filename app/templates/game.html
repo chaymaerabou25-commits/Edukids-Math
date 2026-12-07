@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Jeu de maths – Kiko l'explorateur{% endblock %}
+
+{#
+  Page statique : le jeu (?game=eclair|marchand) ou la leçon (?lesson=<id>) est lu dans
+  l'URL par static/js/math_game.js. La bonne réponse n'arrive jamais dans le navigateur
+  avant que l'enfant ait répondu : elle reste en base, côté serveur.
+#}
+
+{% block header %}
+<a class="button-link" href="/dashboard">Retour au tableau de bord</a>
+{% endblock %}
+
+{% block content %}
+<!-- Écran 1 : présentation. Le bouton donne aussi au navigateur le droit de parler. -->
+<section id="math-intro" aria-labelledby="math-title">
+  <h2 id="math-title" tabindex="-1">Jeu de maths</h2>
+  <p id="math-rules" class="rules"></p>
+  <p id="math-error" class="error" role="alert" aria-live="assertive"></p>
+  <button id="math-start" type="button" hidden>C'est parti !</button>
+</section>
+
+<!-- Écran 2 : une question à la fois. -->
+<section id="math-play" aria-labelledby="math-question" hidden>
+  <p id="math-progress" class="progress" aria-live="polite"></p>
+  <h2 id="math-question" class="question" tabindex="-1"></h2>
+  <div id="math-kiko" class="bubble" aria-live="polite"></div>
+  <p id="math-hint" class="hint" aria-live="polite"></p>
+  <button id="math-retry" type="button" hidden>Réessayer</button>
+
+  <button id="math-mic" class="mic" type="button" data-state="ready" aria-label="Appuie pour parler">
+    <span aria-hidden="true">🎤</span>
+  </button>
+  <p id="math-mic-status" class="mic-status" aria-live="polite">Appuie pour parler</p>
+
+  <div class="answer">
+    <label for="math-display">Ta réponse</label>
+    <input id="math-display" type="text" inputmode="none" readonly>
+    <span id="math-euro" hidden>€</span>
+  </div>
+  <!-- Pavé numérique : toujours visible, même quand le micro fonctionne. -->
+  <div id="math-keys" class="keys" role="group" aria-label="Pavé numérique">
+    <button type="button" data-key="1">1</button>
+    <button type="button" data-key="2">2</button>
+    <button type="button" data-key="3">3</button>
+    <button type="button" data-key="4">4</button>
+    <button type="button" data-key="5">5</button>
+    <button type="button" data-key="6">6</button>
+    <button type="button" data-key="7">7</button>
+    <button type="button" data-key="8">8</button>
+    <button type="button" data-key="9">9</button>
+    <button type="button" data-key="back" class="secondary" aria-label="Effacer le dernier chiffre">⌫</button>
+    <button type="button" data-key="0">0</button>
+    <button type="button" data-key="ok" class="ok" aria-label="Valider ma réponse">OK</button>
+    <button id="math-comma" type="button" data-key="," class="secondary" aria-label="Virgule" hidden>,</button>
+  </div>
+</section>
+
+<!-- Écran 3 : score. -->
+<section id="math-end" aria-labelledby="math-end-title" hidden>
+  <h2 id="math-end-title" tabindex="-1">Partie terminée !</h2>
+  <p id="math-score" class="score"></p>
+  <p id="math-end-message" class="end-message"></p>
+  <div class="menu-games">
+    <button id="math-replay" type="button" class="game">🔁 Rejouer</button>
+    <a class="game game-link" href="/dashboard">🏠 Retour au tableau de bord</a>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/voice.js') }}"></script>
+<script src="{{ url_for('static', filename='js/math_game.js') }}"></script>
+{% endblock %}
