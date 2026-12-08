@@ -1,9 +1,40 @@
-.venv/
+﻿# Python
 __pycache__/
-*.pyc
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+# Environnement virtuel
+.venv/
+venv/
+env/
+
+# Tests et couverture
 .pytest_cache/
-instance/
-*.db
+.coverage
+htmlcov/
+
+# Variables et configurations locales
 .env
+.env.*
+!.env.example
+instance/
+
+# Bases de données locales
+*.db
+*.sqlite
+*.sqlite3
+
+# Assistants et outils de développement
 .claude/
+.vscode/
+.idea/
+
+# Système
 .DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
